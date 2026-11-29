@@ -20,3 +20,14 @@ it("equalIntervalBreaks", function () {
         "one break"
     );
 });
+
+it("keeps equal intervals finite when the range overflows", function () {
+    const end = 2 ** 1023;
+    assert.deepEqual(equalIntervalBreaks([-end, end], 4), [
+        -end,
+        -end / 2,
+        0,
+        end / 2,
+        end
+    ]);
+});

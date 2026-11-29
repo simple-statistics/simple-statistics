@@ -28,12 +28,23 @@ function equalIntervalBreaks(x, nClasses) {
 
     // The size of each break is the full range of the x
     // divided by the number of classes requested
-    const breakSize = (theMax - theMin) / nClasses;
+    const range = theMax - theMin;
+    const breakSize = range / nClasses;
+    const rangeOverflows =
+        !Number.isFinite(range) &&
+        Number.isFinite(theMin) &&
+        Number.isFinite(theMax);
 
     // In the case of nClasses = 1, this loop won't run
     // and the returned breaks will be [min, max]
     for (let i = 1; i < nClasses; i++) {
-        breaks.push(breaks[0] + breakSize * i);
+        if (rangeOverflows) {
+            // Interpolate between finite endpoints without subtracting them.
+            const fraction = i / nClasses;
+            breaks.push(theMin * (1 - fraction) + theMax * fraction);
+        } else {
+            breaks.push(theMin + breakSize * i);
+        }
     }
 
     // the last break will always be the
