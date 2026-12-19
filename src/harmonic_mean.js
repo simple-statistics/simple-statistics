@@ -21,7 +21,12 @@ function harmonicMean(x) {
         throw new Error("harmonicMean requires at least one data point");
     }
 
-    let reciprocalSum = 0;
+    // Scale by the smallest value before summing reciprocals. Summing
+    // 1 / x directly overflows to Infinity for very small inputs
+    // (for example 1e-308), which made the result collapse to 0.
+    // Each scaled term scale / x is at most 1, so the sum cannot
+    // overflow, and the scale is multiplied back at the end.
+    let scale = x[0];
 
     for (let i = 0; i < x.length; i++) {
         // the harmonic mean is only valid for positive numbers
@@ -31,11 +36,23 @@ function harmonicMean(x) {
             );
         }
 
-        reciprocalSum += 1 / x[i];
+        if (x[i] < scale) {
+            scale = x[i];
+        }
     }
 
-    // divide n by the reciprocal sum
-    return x.length / reciprocalSum;
+    if (scale === Infinity) {
+        return Infinity;
+    }
+
+    let reciprocalSum = 0;
+
+    for (let i = 0; i < x.length; i++) {
+        reciprocalSum += scale / x[i];
+    }
+
+    // divide n by the scaled reciprocal sum, then undo the scaling
+    return scale * (x.length / reciprocalSum);
 }
 
 export default harmonicMean;
