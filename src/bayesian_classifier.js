@@ -26,7 +26,7 @@ class BayesianClassifier {
         // classified in the model
         this.totalCount = 0;
         // Every item classified in the model
-        this.data = {};
+        this.data = Object.create(null);
     }
 
     /**
@@ -41,7 +41,7 @@ class BayesianClassifier {
         // If the data object doesn't have any values
         // for this category, create a new object for it.
         if (!this.data[category]) {
-            this.data[category] = {};
+            this.data[category] = Object.create(null);
         }
 
         // Iterate through each key in the item.
@@ -50,7 +50,7 @@ class BayesianClassifier {
             // Initialize the nested object `data[category][k][item[k]]`
             // with an object of keys that equal 0.
             if (this.data[category][k] === undefined) {
-                this.data[category][k] = {};
+                this.data[category][k] = Object.create(null);
             }
             if (this.data[category][k][v] === undefined) {
                 this.data[category][k][v] = 0;
@@ -74,7 +74,7 @@ class BayesianClassifier {
      */
     score(item) {
         // Initialize an empty array of odds per category.
-        const odds = {};
+        const odds = Object.create(null);
         let category;
         // Iterate through each key in the item,
         // then iterate through each category that has been used
@@ -86,7 +86,7 @@ class BayesianClassifier {
                 // for this category, keeping combinations already collected
                 // from earlier properties of the same item.
                 if (odds[category] === undefined) {
-                    odds[category] = {};
+                    odds[category] = Object.create(null);
                 }
 
                 // If this item doesn't even have a property, it counts for nothing,
@@ -103,7 +103,7 @@ class BayesianClassifier {
         }
 
         // Set up a new object that will contain sums of these odds by category
-        const oddsSums = {};
+        const oddsSums = Object.create(null);
 
         for (category in odds) {
             // Tally all of the odds for each category-combination pair -
@@ -115,7 +115,7 @@ class BayesianClassifier {
             }
         }
 
-        return oddsSums;
+        return Object.fromEntries(Object.entries(oddsSums));
     }
 }
 
