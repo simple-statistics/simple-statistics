@@ -173,6 +173,26 @@ describe("BayesianClassifier", function () {
         );
     });
 
+    it("does not pollute Object.prototype", function () {
+        const bayes = new BayesianClassifier();
+        bayes.train(JSON.parse('{"__proto__": "toString"}'), "animal");
+        bayes.train({ constructor: "polluted" }, "animal");
+        bayes.train({ species: "Cat" }, "__proto__");
+        bayes.score(JSON.parse('{"__proto__": "toString"}'));
+        bayes.score({ species: "Cat" });
+
+        assert.equal(`${{}}`, "[object Object]");
+        assert.equal({}.polluted, undefined);
+        assert.equal({}.species_Cat, undefined);
+    });
+
+    it("counts a __proto__ key and category like any other", function () {
+        const bayes = new BayesianClassifier();
+        const item = JSON.parse('{"__proto__": "Cat"}');
+        bayes.train(item, "__proto__");
+        assert.deepEqual(bayes.score(item), JSON.parse('{"__proto__": 1}'));
+    });
+
     it("sums the scores of every property in the item", function () {
         const bayes = new BayesianClassifier();
         bayes.train(
