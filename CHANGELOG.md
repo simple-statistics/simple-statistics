@@ -1,5 +1,23 @@
 # Changelog
 
+## 8.0.1
+
+### Patch Changes
+
+- 70cab3f: Fix prototype pollution issue in bayesian classifier
+  
+  Detected by João Pereira, calling BayesianClassifier with objects with `__proto__` properties can create prototype pollution. This PR switches to objects with null prototypes.
+  
+  This only affects you if you're using BayesianClassifier with untrusted data.
+  
+  ```ts
+  const { BayesianClassifier } = require("simple-statistics");
+  const record = JSON.parse('{"__proto__":"isAdmin"}'); // e.g. one training record from a request body
+  new BayesianClassifier().train(record, "spam");
+  ```
+- 361180e: Do not mutate the input array in `permutationsHeap`.
+- 20c4b12: Avoid overflow when interpolating between finite extreme values in `quantileSorted`.
+
 ## 8.0.0
 
 ### Major Changes
