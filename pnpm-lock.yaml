@@ -50,7 +50,7 @@ importers:
         version: 0.12.0(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@astrojs/markdown-satteri@0.4.7)(@astrojs/starlight@0.42.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(supports-color@9.4.0)(typescript@5.9.3))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(supports-color@9.4.0)
       starlight-typedoc:
         specifier: ^0.23.1
-        version: 0.23.1(@astrojs/starlight@0.42.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(supports-color@9.4.0)(typescript@5.9.3))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20(typescript@5.9.3)))(typedoc@0.28.20(typescript@5.9.3))
+        version: 0.23.3(@astrojs/starlight@0.42.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(supports-color@9.4.0)(typescript@5.9.3))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20(typescript@5.9.3)))(typedoc@0.28.20(typescript@5.9.3))
       typedoc:
         specifier: ^0.28.20
         version: 0.28.20(typescript@5.9.3)
@@ -2404,9 +2404,8 @@ packages:
       '@astrojs/starlight': '>=0.41.0'
       astro: ^7.0.0
 
-  starlight-typedoc@0.23.1:
-    resolution: {integrity: sha512-H45Mxv4mZ1xUMhUNjTR4CwKDgKKHZboQA5v5+vTVMdjlCX02Xo7veTB7+F/ivmMHPmQ7SV5auF2BTlU/EpQIoQ==}
-    engines: {node: '>=22.12.0'}
+  starlight-typedoc@0.23.3:
+    resolution: {integrity: sha512-kXccDHDS90/sg5G4hZJuG2JgLAsOISEZS0donme8IvwD+rlaG3mMEnxTBo6gzjv1iPWOhgd0wDDuPSTtwZUGLA==}
     peerDependencies:
       '@astrojs/starlight': '>=0.39.0'
       astro: '>=6.0.0'
@@ -3398,7 +3397,7 @@ snapshots:
 
   '@mdx-js/mdx@3.1.1(supports-color@9.4.0)':
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       '@types/estree-jsx': 1.0.5
       '@types/hast': 3.0.5
       '@types/mdx': 2.0.14
@@ -4136,7 +4135,7 @@ snapshots:
 
   estree-util-attach-comments@3.0.0:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
     optional: true
 
   estree-util-build-jsx@3.0.1:
@@ -4152,7 +4151,7 @@ snapshots:
 
   estree-util-scope@1.0.1:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       devlop: 1.1.0
     optional: true
 
@@ -4171,7 +4170,7 @@ snapshots:
 
   estree-walker@3.0.3:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
     optional: true
 
   expressive-code@0.44.3:
@@ -4338,7 +4337,7 @@ snapshots:
 
   hast-util-to-estree@3.1.3(supports-color@9.4.0):
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       '@types/estree-jsx': 1.0.5
       '@types/hast': 3.0.5
       comma-separated-tokens: 2.0.3
@@ -4374,7 +4373,7 @@ snapshots:
 
   hast-util-to-jsx-runtime@2.3.6(supports-color@9.4.0):
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       '@types/hast': 3.0.5
       '@types/unist': 3.0.3
       comma-separated-tokens: 2.0.3
@@ -4868,7 +4867,7 @@ snapshots:
 
   micromark-extension-mdx-expression@3.0.1:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       devlop: 1.1.0
       micromark-factory-mdx-expression: 2.0.3
       micromark-factory-space: 2.1.0
@@ -4880,7 +4879,7 @@ snapshots:
 
   micromark-extension-mdx-jsx@3.0.2:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       devlop: 1.1.0
       estree-util-is-identifier-name: 3.0.0
       micromark-factory-mdx-expression: 2.0.3
@@ -4899,7 +4898,7 @@ snapshots:
 
   micromark-extension-mdxjs-esm@3.0.0:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       devlop: 1.1.0
       micromark-core-commonmark: 2.0.4
       micromark-util-character: 2.1.1
@@ -4937,7 +4936,7 @@ snapshots:
 
   micromark-factory-mdx-expression@2.0.3:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       devlop: 1.1.0
       micromark-factory-space: 2.1.0
       micromark-util-character: 2.1.1
@@ -5006,7 +5005,7 @@ snapshots:
 
   micromark-util-events-to-acorn@2.0.3:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       '@types/unist': 3.0.3
       devlop: 1.1.0
       estree-util-visit: 2.0.0
@@ -5206,7 +5205,7 @@ snapshots:
 
   recma-build-jsx@1.0.0:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       estree-util-build-jsx: 3.0.1
       vfile: 6.0.3
     optional: true
@@ -5223,7 +5222,7 @@ snapshots:
 
   recma-parse@1.0.0:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       esast-util-from-js: 2.0.1
       unified: 11.0.5
       vfile: 6.0.3
@@ -5231,7 +5230,7 @@ snapshots:
 
   recma-stringify@1.0.0:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       estree-util-to-js: 2.0.0
       unified: 11.0.5
       vfile: 6.0.3
@@ -5271,7 +5270,7 @@ snapshots:
 
   rehype-recma@1.0.0(supports-color@9.4.0):
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       '@types/hast': 3.0.5
       hast-util-to-estree: 3.1.3(supports-color@9.4.0)
     transitivePeerDependencies:
@@ -5597,7 +5596,7 @@ snapshots:
       - '@astrojs/markdown-satteri'
       - supports-color
 
-  starlight-typedoc@0.23.1(@astrojs/starlight@0.42.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(supports-color@9.4.0)(typescript@5.9.3))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20(typescript@5.9.3)))(typedoc@0.28.20(typescript@5.9.3)):
+  starlight-typedoc@0.23.3(@astrojs/starlight@0.42.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(supports-color@9.4.0)(typescript@5.9.3))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20(typescript@5.9.3)))(typedoc@0.28.20(typescript@5.9.3)):
     dependencies:
       '@astrojs/starlight': 0.42.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(astro@7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1))(supports-color@9.4.0)(typescript@5.9.3)
       astro: 7.4.7(@astrojs/markdown-remark@7.3.4(supports-color@9.4.0))(@types/node@24.19.2)(terser@5.49.2)(yaml@2.9.1)
